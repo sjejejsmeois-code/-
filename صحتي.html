@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صحتي | رفيقك الطبي الذكي</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo for crisp Arabic medical typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for medical icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        medical: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Smooth transitions */
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0f9ff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7dd3fc;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar (Hidden on Login screen) -->
+    <header id="appHeader" class="hidden bg-white border-b border-medical-100 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-medical-600 to-medical-400 flex items-center justify-center text-white shadow-md shadow-medical-200">
+                    <!-- Professional Doctor Examining Logo SVG -->
+                    <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="24" cy="18" r="8" fill="white"/>
+                        <path d="M12 42c0-7.732 5.373-14 12-14s12 6.268 12 14v6H12v-6z" fill="white" fill-opacity="0.95"/>
+                        <path d="M30 33c3 2 6 5 7 9" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="44" cy="24" r="6" fill="#e0f2fe"/>
+                        <path d="M36 46c0-5.523 3.582-10 8-10s8 4.477 8 10v2H36v-2z" fill="#e0f2fe"/>
+                        <path d="M24 28v6c0 3 2 5 5 5s5-2 5-5v-3" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="34" cy="30" r="2.2" fill="#0284c7"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold text-medical-700 leading-none">صحتي</h1>
+                    <p class="text-[10px] text-slate-400 font-semibold">تطوير: المبرمج محمد عدنان</p>
+                </div>
+            </div>
+
+            <!-- User Info & Logout -->
+            <div class="flex items-center gap-3">
+                <span id="userPhoneDisplay" class="hidden sm:inline-block text-xs font-bold bg-medical-50 text-medical-700 px-3 py-1.5 rounded-full border border-medical-100" dir="ltr"></span>
+                <button onclick="logout()" class="text-sm font-semibold text-slate-500 hover:text-red-500 transition flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-red-50">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span class="hidden sm:inline">خروج</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 flex flex-col">
+
+        <!-- ================= SCREEN 1: LOGIN SCREEN ================= -->
+        <section id="loginScreen" class="flex-1 flex flex-col items-center justify-start p-4 sm:p-6 bg-gradient-to-br from-medical-50 via-white to-medical-100">
+            <!-- Top Full-Width Brand Banner -->
+            <div class="w-full max-w-4xl bg-white/90 backdrop-blur-md rounded-3xl shadow-md shadow-medical-200/40 border border-medical-100 px-6 py-5 mb-6 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-4 fade-in">
+                <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-right">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-2xl bg-gradient-to-tr from-medical-600 to-medical-400 flex items-center justify-center text-white shadow-lg shadow-medical-300/60 border-2 border-white">
+                        <svg class="w-11 h-11 sm:w-14 sm:h-14" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="24" cy="18" r="8" fill="white"/>
+                            <path d="M12 42c0-7.732 5.373-14 12-14s12 6.268 12 14v6H12v-6z" fill="white" fill-opacity="0.95"/>
+                            <path d="M30 33c3 2 6 5 7 9" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="44" cy="24" r="6" fill="#e0f2fe"/>
+                            <path d="M36 46c0-5.523 3.582-10 8-10s8 4.477 8 10v2H36v-2z" fill="#e0f2fe"/>
+                            <path d="M24 28v6c0 3 2 5 5 5s5-2 5-5v-3" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="34" cy="30" r="2.2" fill="#0284c7"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-medical-700 leading-tight">تطبيق صحتي</h1>
+                        <p class="text-slate-500 text-xs sm:text-sm font-medium mt-0.5">بوابتك الطبية الموثوقة لمعرفة الأمراض وطرق التحسن</p>
+                    </div>
+                </div>
+                <span class="text-xs font-bold text-medical-600 bg-medical-50 px-3.5 py-1.5 rounded-full border border-medical-100 shrink-0">
+                    تطوير: المبرمج محمد عدنان
+                </span>
+            </div>
+
+            <!-- Centered Login Form Card -->
+            <div class="w-full max-w-md bg-white rounded-3xl shadow-xl shadow-medical-200/50 border border-medical-100 p-6 sm:p-8 fade-in">
+                <div class="text-center mb-6">
+                    <h2 class="text-xl font-extrabold text-slate-800">تسجيل الدخول</h2>
+                    <p class="text-slate-400 text-xs mt-1">أدخل رقم هاتفك وحالتك الصحية للدخول إلى دليلك الطبي</p>
+                </div>
+
+                <form id="loginForm" class="space-y-5">
+                    <div>
+                        <label for="phoneInput" class="block text-sm font-bold text-slate-700 mb-2">رقم الهاتف</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 right-0 pr-4 flex items-center text-medical-500">
+                                <i class="fa-solid fa-phone"></i>
+                            </span>
+                            <input type="tel" id="phoneInput" placeholder="07xxxxxxxx" dir="ltr" required
+                                class="w-full pr-11 pl-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-medical-400 focus:bg-white transition text-right font-semibold tracking-wider">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="conditionInput" class="block text-sm font-bold text-slate-700 mb-2">ما هي حالتك الصحية؟</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 right-0 pr-4 flex items-center text-medical-500">
+                                <i class="fa-solid fa-notes-medical"></i>
+                            </span>
+                            <input type="text" id="conditionInput" placeholder="مثال: سكري، سرطان، قولون، ربو، بهاق..." required
+                                class="w-full pr-11 pl-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-medical-400 focus:bg-white transition font-semibold">
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1.5">اكتب اسم المرض وسنبحث عنه فوراً في قاعدة بياناتنا الطبية.</p>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-3.5 px-6 bg-gradient-to-l from-medical-600 to-medical-400 hover:from-medical-700 hover:to-medical-500 text-white font-bold rounded-2xl shadow-lg shadow-medical-300/50 transition transform active:scale-[0.98] flex items-center justify-center gap-2">
+                        <span>دخول إلى صحتي</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </form>
+
+                <div class="mt-6 pt-5 border-t border-slate-100 text-center">
+                    <p class="text-[11px] text-slate-400 leading-relaxed">
+                        <i class="fa-solid fa-shield-heart text-medical-400 ml-1"></i>
+                        المعلومات المقدمة للأغراض التوعوية فقط ولا تغني عن استشارة الطبيب المختص.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SCREEN 2: MAIN DASHBOARD ================= -->
+        <section id="dashboardScreen" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 fade-in">
+            <!-- Welcome / Status Banner -->
+            <div id="statusBanner" class="mb-8 rounded-3xl p-6 text-white bg-gradient-to-l from-medical-600 to-medical-400 shadow-lg shadow-medical-200/60 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-extrabold mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-stethoscope"></i>
+                        مرحباً بك في صحتي
+                    </h2>
+                    <p id="statusMessage" class="text-medical-50 text-sm sm:text-base font-medium"></p>
+                </div>
+                <div class="w-full md:w-72 relative">
+                    <input type="text" id="dashboardSearch" oninput="filterDiseases(this.value)" placeholder="ابحث عن أي مرض..."
+                        class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-white/95 text-slate-800 placeholder-slate-400 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-white shadow-inner">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-medical-500"></i>
+                </div>
+            </div>
+
+            <!-- Smart Symptom Checker Bar -->
+            <div class="mb-6 bg-white rounded-3xl p-5 border border-medical-200 shadow-sm">
+                <div class="flex items-center gap-2 mb-3">
+                    <div class="w-8 h-8 rounded-lg bg-medical-100 text-medical-600 flex items-center justify-center">
+                        <i class="fa-solid fa-notes-medical"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-extrabold text-slate-800">فاحص الأعراض الذكي</h3>
+                        <p class="text-xs text-slate-500">اكتب الأعراض التي تشعر بها (مثل: صداع، حرارة، حكة، سعال، حرقة، ألم ظهر) وسنحدد لك المرض الأقرب بدقة.</p>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <input type="text" id="symptomInput" oninput="checkSymptoms(this.value)" placeholder="مثال: عندي حكة واحمرار، أو حرقة في المعدة، أو ألم أسفل الظهر..."
+                        class="flex-1 px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-medical-400 focus:bg-white transition">
+                    <button onclick="checkSymptoms(document.getElementById('symptomInput').value)" class="px-6 py-3 bg-medical-600 hover:bg-medical-700 text-white font-bold rounded-2xl text-sm transition flex items-center justify-center gap-2 shrink-0">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        <span>تحليل الأعراض</span>
+                    </button>
+                </div>
+                <div id="symptomResults" class="hidden mt-4 pt-4 border-t border-slate-100 space-y-2.5"></div>
+            </div>
+
+            <!-- Category Tabs (Updated to include all medical sections) -->
+            <div class="flex flex-wrap items-center gap-2 mb-6" id="categoryTabs">
+                <button onclick="filterCategory('all', this)" class="cat-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-medical-600 text-white shadow-sm transition">
+                    الكل (<span id="countAll">0</span>)
+                </button>
+                <button onclick="filterCategory('cancer', this)" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-medical-50 hover:text-medical-700 transition">
+                    <i class="fa-solid fa-ribbon text-sky-500 ml-1"></i> الأورام والسرطان
+                </button>
+                <button onclick="filterCategory('chronic', this)" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-medical-50 hover:text-medical-700 transition">
+                    <i class="fa-solid fa-heart-pulse text-rose-500 ml-1"></i> المزمنة والقلب
+                </button>
+                <button onclick="filterCategory('respiratory', this)" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-medical-50 hover:text-medical-700 transition">
+                    <i class="fa-solid fa-lungs text-sky-500 ml-1"></i> التنفس والحساسية
+                </button>
+                <button onclick="filterCategory('digestive', this)" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-medical-50 hover:text-medical-700 transition">
+                    <i class="fa-solid fa-fire-flame-simple text-amber-500 ml-1"></i> الجهاز الهضمي
+                </button>
+                <button onclick="filterCategory('blood', this)" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-medical-50 hover:text-medical-700 transition">
+                    <i class="fa-solid fa-droplet text-red-500 ml-1"></i> الدم والوراثة
+                </button>
+                <button onclick="filterCategory('virus', this)" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-medical-50 hover:text-medical-700 transition">
+                    <i class="fa-solid fa-virus text-teal-500 ml-1"></i> المعدية والفيروسات
+                </button>
+                <button onclick="filterCategory('skin', this)" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-medical-50 hover:text-medical-700 transition">
+                    <i class="fa-solid fa-hand-dots text-blue-500 ml-1"></i> الجلدية
+                </button>
+                <button onclick="filterCategory('general', this)" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-medical-50 hover:text-medical-700 transition">
+                    <i class="fa-solid fa-bone text-indigo-500 ml-1"></i> العظام والكلى والنفسية
+                </button>
+            </div>
+
+            <!-- Main Cancer Feature Card -->
+            <div id="cancerFeatureCard" onclick="openCancerModal()" class="mb-8 cursor-pointer group bg-white rounded-3xl p-6 border-2 border-medical-200 hover:border-medical-400 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col sm:flex-row items-center gap-6">
+                <div class="w-16 h-16 shrink-0 rounded-2xl bg-medical-100 text-medical-600 flex items-center justify-center text-3xl group-hover:scale-110 transition">
+                    <i class="fa-solid fa-ribbon"></i>
+                </div>
+                <div class="flex-1 text-center sm:text-right">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-medical-50 text-medical-700 text-xs font-bold mb-1">
+                        <span class="w-2 h-2 rounded-full bg-medical-500 animate-pulse"></span>
+                        دليل تفاعلي شامل
+                    </div>
+                    <h3 class="text-xl font-extrabold text-slate-800 group-hover:text-medical-700 transition">السرطان وأنواعه (10 أنواع مع نسب النجاة)</h3>
+                    <p class="text-sm text-slate-500 mt-1">اضغط هنا لعرض جميع أنواع السرطان، نسب النجاة الحقيقية عالمياً، الأعراض، وطرق العلاج والتحسن.</p>
+                </div>
+                <div class="shrink-0 w-10 h-10 rounded-full bg-medical-50 text-medical-600 flex items-center justify-center group-hover:bg-medical-600 group-hover:text-white transition">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </div>
+            </div>
+
+            <!-- Diseases Grid -->
+            <div id="diseasesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Populated by JavaScript -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-100">
+                <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-magnifying-glass-minus"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-700">لم نجد هذا المرض حالياً</h3>
+                <p class="text-sm text-slate-400 mt-1">للأسف مرضك غير موجود حالياً، ولكن سنعمل على إضافته قريباً إلى التطبيق.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= MODAL: CUSTOM MESSAGE BOX ================= -->
+    <div id="messageModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl fade-in border border-medical-100">
+            <div id="msgIconWrap" class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center text-3xl">
+                <i id="msgIcon" class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 id="msgTitle" class="text-xl font-extrabold text-slate-800 mb-2"></h3>
+            <p id="msgBody" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
+            <button id="msgConfirmBtn" class="w-full py-3 bg-medical-600 hover:bg-medical-700 text-white font-bold rounded-xl transition">
+                تفضل بالدخول
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: CANCER TYPES LIST ================= -->
+    <div id="cancerListModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl fade-in overflow-hidden border border-medical-100">
+            <div class="p-6 bg-gradient-to-l from-medical-600 to-medical-400 text-white flex items-center justify-between">
+                <div>
+                    <h2 class="text-2xl font-extrabold flex items-center gap-2">
+                        <i class="fa-solid fa-ribbon"></i>
+                        أنواع السرطان ونسب النجاة
+                    </h2>
+                    <p class="text-medical-50 text-xs sm:text-sm mt-1">معلومات طبية حقيقية عن نسب النجاة العالمية (5 سنوات) وطرق العلاج والتحسن</p>
+                </div>
+                <button onclick="closeModal('cancerListModal')" class="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div id="cancerTypesContainer" class="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50">
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: SINGLE DISEASE DETAILS (FULL PAGE) ================= -->
+    <div id="diseaseDetailModal" class="hidden fixed inset-0 z-50 bg-slate-50 flex flex-col fade-in overflow-hidden">
+        <div class="p-5 sm:p-6 bg-gradient-to-l from-medical-600 to-medical-400 text-white flex items-center justify-between gap-4 shadow-md shrink-0">
+            <div class="max-w-5xl w-full mx-auto flex items-center justify-between gap-4">
+                <div>
+                    <span id="detailCategory" class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-1.5"></span>
+                    <h2 id="detailTitle" class="text-2xl sm:text-3xl font-extrabold"></h2>
+                </div>
+                <button onclick="closeModal('diseaseDetailModal')" class="px-4 py-2.5 rounded-2xl bg-white/20 hover:bg-white/30 flex items-center gap-2 font-bold text-sm transition shrink-0">
+                    <i class="fa-solid fa-arrow-right"></i>
+                    <span class="hidden sm:inline">رجوع للرئيسية</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-5 sm:p-8">
+            <div class="max-w-5xl mx-auto space-y-6">
+                <div id="detailSurvivalBox" class="hidden bg-white p-6 rounded-3xl border border-medical-100 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-base font-bold text-slate-700">نسبة النجاة التقديرية (عند الكشف المبكر)</span>
+                        <span id="detailSurvivalText" class="text-2xl font-extrabold text-medical-600"></span>
+                    </div>
+                    <div class="w-full h-4 bg-medical-100 rounded-full overflow-hidden">
+                        <div id="detailSurvivalBar" class="h-full bg-gradient-to-l from-medical-600 to-medical-400 rounded-full transition-all duration-700" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+                    <h4 class="text-lg font-extrabold text-medical-700 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-info"></i> نبذة شاملة عن الحالة وأسبابها
+                    </h4>
+                    <p id="detailCause" class="text-base text-slate-700 leading-relaxed"></p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm">
+                        <h4 class="text-lg font-extrabold text-medical-700 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-list-check"></i> الأعراض والعلامات الكاملة
+                        </h4>
+                        <ul id="detailSymptoms" class="text-sm sm:text-base text-slate-700 space-y-2.5 list-disc list-inside leading-relaxed"></ul>
+                    </div>
+
+                    <div class="bg-emerald-50/80 p-6 rounded-3xl border border-emerald-200 shadow-sm">
+                        <h4 class="text-lg font-extrabold text-emerald-700 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-hand-holding-medical"></i> طرق العلاج والتحسن والوقاية
+                        </h4>
+                        <ul id="detailTreatment" class="text-sm sm:text-base text-slate-700 space-y-2.5 list-disc list-inside leading-relaxed"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-medical-100 py-4 text-center text-xs text-slate-400 mt-auto">
+        صحتي &copy; 2026 - تطوير: <span class="font-bold text-medical-600">المبرمج محمد عدنان</span> | جميع المعلومات طبية توعوية لتعزيز الوعي الصحي.
+    </footer>
+
+    <!-- ================= JAVASCRIPT LOGIC & MEDICAL DATABASE ================= -->
+    <script>
+        // 1. Cancer Types Database (10 Types)
+        const cancerTypes = [
+            {
+                id: 'c_breast',
+                name: 'سرطان الثدي',
+                survival: '90% - 99%',
+                survivalPercent: 91,
+                cause: 'طفرات جينية وتغيرات هرمونية وتاريخ عائلي وتقدم في العمر، قد يظهر لدى النساء وبنسبة نادرة جداً لدى الرجال.',
+                symptoms: ['وجود كتلة غير مؤلمة في الثدي أو تحت الإبط', 'تغير في شكل أو حجم الثدي أو الجلد', 'إفرازات غير طبيعية من الحلمة'],
+                treatment: ['الجراحة لإزالة الورم عند الكشف المبكر', 'العلاج الإشعاعي أو الكيميائي أو الهرموني', 'المتابعة الدورية بالفحص الذاتي والماموجرام']
+            },
+            {
+                id: 'c_prostate',
+                name: 'سرطان البروستاتا',
+                survival: '97% - 99%',
+                survivalPercent: 97,
+                cause: 'نمو غير طبيعي للخلايا في غدة البروستاتا لدى الرجال، ويزداد خطره مع التقدم في السن والعوامل الوراثية.',
+                symptoms: ['صعوبة في التبول أو ضعف تدفق البول', 'الحاجة المتكررة للتبول ليلاً', 'ألم في منطقة الحوض أو أسفل الظهر في مراحل متقدمة'],
+                treatment: ['المراقبة النشطة للحالات البطيئة النمو', 'الجراحة أو العلاج الإشعاعي الموضعي', 'العلاج الهرموني واتباع نظام غذائي صحي']
+            },
+            {
+                id: 'c_thyroid',
+                name: 'سرطان الغدة الدرقية',
+                survival: '98%',
+                survivalPercent: 98,
+                cause: 'تغيرات في الحمض النووي لخلايا الغدة الدرقية، أو التعرض المفرط للإشعاع في منطقة الرقبة.',
+                symptoms: ['تورم أو كتلة في مقدمة الرقبة', 'بحة في الصوت أو صعوبة في البلع', 'تضخم الغدد الليمفاوية في الرقبة'],
+                treatment: ['استئصال الغدة الدرقية جزئياً أو كلياً', 'العلاج باليود المشع عند الحاجة', 'تناول هرمون الغدة الدرقية التعويضي والمتابعة الدورية']
+            },
+            {
+                id: 'c_skin',
+                name: 'سرطان الجلد (الميلانوما)',
+                survival: '93%',
+                survivalPercent: 93,
+                cause: 'التعرض المفرط للأشعة فوق البنفسجية من الشمس لفترات طويلة دون حماية.',
+                symptoms: ['ظهور شامة جديدة أو تغير في حجم ولون شامة قديمة', 'حواف غير منتظمة أو نزيف من الشامة', 'حكة أو تقرح لا يلتئم'],
+                treatment: ['الاستئصال الجراحي المبكر وهو فعال جداً', 'العلاج المناعي أو الموجه للمراحل المتقدمة', 'استخدام واقي الشمس يومياً وتجنب شمس الظهيرة']
+            },
+            {
+                id: 'c_colon',
+                name: 'سرطان القولون والمستقيم',
+                survival: '65% - 90%',
+                survivalPercent: 68,
+                cause: 'زوائد لحمية (بوليبات) قد تتحول مع الوقت، ونظام غذائي قليل الألياف وغني باللحوم المصنعة.',
+                symptoms: ['تغير مستمر في عادات الإخراج (إسهال أو إمساك)', 'وجود دم في البراز', 'فقدان وزن غير مبرر وإرهاق عام'],
+                treatment: ['الجراحة لإزالة الجزء المصاب عند الكشف المبكر', 'العلاج الكيميائي أو الإشعاعي حسب المرحلة', 'تنظير القولون الدوري بعد سن 45']
+            },
+            {
+                id: 'c_lung',
+                name: 'سرطان الرئة',
+                survival: '25% - 60%',
+                survivalPercent: 35,
+                cause: 'التدخين هو المسبب الأول بنسبة تفوق 80%، بالإضافة إلى التدخين السلبي وتلوث الهواء.',
+                symptoms: ['سعال مزمن لا يتحسن أو مصحوب بدم', 'ضيق في التنفس وألم في الصدر', 'بحة في الصوت وفقدان الشهية'],
+                treatment: ['الإقلاع الفوري عن التدخين لتحسين الاستجابة', 'الجراحة، العلاج الموجه، أو المناعي حسب النوع', 'التأهيل الرئوي والراحة التامة']
+            },
+            {
+                id: 'c_leukemia',
+                name: 'سرطان الدم (اللوكيميا)',
+                survival: '66% - 85%',
+                survivalPercent: 70,
+                cause: 'إنتاج غير طبيعي لكريات الدم البيضاء في نخاع العظم نتيجة طفرات جينية.',
+                symptoms: ['شحوب وإرهاق شديد متكرر', 'ظهور كدمات بسهولة أو نزيف في اللثة والأنف', 'حمى متكررة والتهابات متعددة'],
+                treatment: ['العلاج الكيميائي والموجه حسب نوع اللوكيميا', 'زراعة نخاع العظم في بعض الحالات', 'تغذية داعمة للمناعة ومتابعة مستمرة']
+            },
+            {
+                id: 'c_liver',
+                name: 'سرطان الكبد',
+                survival: '21% - 36%',
+                survivalPercent: 28,
+                cause: 'تليف الكبد الناتج عن التهاب الكبد الفيروسي (B أو C) أو دهون الكبد المزمنة.',
+                symptoms: ['اصفرار الجلد والعينين (اليرقان)', 'ألم أو انتفاخ في أعلى يمين البطن', 'فقدان شهية ووزن غير مبرر'],
+                treatment: ['الاستئصال الجراحي أو زراعة الكبد في الحالات المبكرة', 'التردد الحراري أو الحقن الشرياني للورم', 'التطعيم ضد فيروس الكبد B للوقاية']
+            },
+            {
+                id: 'c_stomach',
+                name: 'سرطان المعدة',
+                survival: '36% - 75%',
+                survivalPercent: 45,
+                cause: 'العدوى المزمنة بجرثومة المعدة (H. pylori)، التدخين، وتناول أطعمة مالحة جداً ومدخنة.',
+                symptoms: ['ألم أو حرقة مستمرة في المعدة', 'الشعور بالامتلاء السريع بعد كمية قليلة من الطعام', 'غثيان وفقدان وزن'],
+                treatment: ['علاج جرثومة المعدة مبكراً للوقاية', 'الجراحة والعلاج الكيميائي حسب المرحلة', 'تقسيم الوجبات وتجنب المهيجات الغذائية']
+            },
+            {
+                id: 'c_lymphoma',
+                name: 'سرطان الغدد الليمفاوية (هودجكن)',
+                survival: '89%',
+                survivalPercent: 89,
+                cause: 'تكاثر غير طبيعي للخلايا الليمفاوية المسؤولة عن المناعة في الجسم.',
+                symptoms: ['تورم غير مؤلم في الغدد الليمفاوية بالرقبة أو الإبط', 'تعرق ليلي غزير وحمى متكررة', 'حكة في الجلد وإرهاق'],
+                treatment: ['العلاج الكيميائي والإشعاعي ذو نسب استجابة عالية جداً', 'العلاج المناعي الحديث', 'الراحة والوقاية من العدوى']
+            }
+        ];
+
+        // 2. Comprehensive Diseases Database (All 30 requested + previously existing diseases)
+        const diseases = [
+            // --- أولاً: الأمراض المزمنة والقلب ---
+            {
+                id: 'd_diabetes',
+                name: 'داء السكري (النوع الثاني)',
+                category: 'chronic',
+                catLabel: 'المزمنة والقلب',
+                icon: 'fa-droplet',
+                color: 'text-rose-500 bg-rose-50',
+                cause: 'السمنة، قلة الحركة، الوراثة، والنظام الغذائي الغني بالسكريات.',
+                symptoms: ['العطش الشديد وكثرة التبول', 'التعب والإرهاق العام', 'بطء التئام الجروح'],
+                treatment: ['تنظيم الغذاء وممارسة الرياضة', 'الأدوية الخافضة للسكر', 'الإنسولين عند الحاجة']
+            },
+            {
+                id: 'd_hypertension',
+                name: 'ارتفاع ضغط الدم',
+                category: 'chronic',
+                catLabel: 'المزمنة والقلب',
+                icon: 'fa-heart-pulse',
+                color: 'text-red-500 bg-red-50',
+                cause: 'الوراثة، الإفراط في الملح، السمنة، والتوتر المزمن.',
+                symptoms: ['غالباً بدون أعراض (القاتل الصامت)', 'صداع ودوخة عند الارتفاع الشديد'],
+                treatment: ['تقليل الملح وممارسة الرياضة', 'أدوية خفض الضغط بانتظام تحت إشراف طبي']
+            },
+            {
+                id: 'd_coronary',
+                name: 'أمراض القلب التاجية',
+                category: 'chronic',
+                catLabel: 'المزمنة والقلب',
+                icon: 'fa-heart-crack',
+                color: 'text-rose-600 bg-rose-50',
+                cause: 'تراكم الدهون (الكوليسترول) في الشرايين، التدخين، والسكري.',
+                symptoms: ['ألم أو ضيق في الصدر (ذبحة صدرية)', 'ضيق في التنفس'],
+                treatment: ['أدوية مميعة للدم وخافضة للكوليسترول', 'القسطرة أو الجراحة عند اللزوم']
+            },
+            {
+                id: 'd_cholesterol',
+                name: 'ارتفاع الكوليسترول',
+                category: 'chronic',
+                catLabel: 'المزمنة والقلب',
+                icon: 'fa-vial-circle-check',
+                color: 'text-amber-600 bg-amber-50',
+                cause: 'الأغذية الغنية بالدهون المشبعة، السمنة، وقلة النشاط البدني.',
+                symptoms: ['لا يسبب أعراضاً مباشرة', 'يُكتشف عبر فحص الدم الدوري'],
+                treatment: ['حمية صحية وممارسة الرياضة', 'أدوية الستاتين (Statins) عند الحاجة']
+            },
+            {
+                id: 'd_obesity',
+                name: 'السمنة المفرطة',
+                category: 'chronic',
+                catLabel: 'المزمنة والقلب',
+                icon: 'fa-weight-scale',
+                color: 'text-orange-500 bg-orange-50',
+                cause: 'الإفراط في السعرات الحرارية، الخمول، وعوامل هرمونية أو وراثية.',
+                symptoms: ['زيادة الوزن بشكل ملحوظ', 'آلام المفاصل', 'صعوبة التنفس عند المجهود'],
+                treatment: ['تغيير نمط الحياة والحمية والرياضة', 'أحياناً جراحات السمنة تحت إشراف طبي']
+            },
+            {
+                id: 'd_stroke',
+                name: 'السكتة الدماغية',
+                category: 'chronic',
+                catLabel: 'المزمنة والقلب',
+                icon: 'fa-brain',
+                color: 'text-red-600 bg-red-50',
+                cause: 'ارتفاع الضغط غير المسيطر عليه، الجلطات، وتصلب الشرايين.',
+                symptoms: ['تنميل مفاجئ في الوجه أو الأطراف', 'صعوبة الكلام', 'فقدان التوازن'],
+                treatment: ['تدخل إسعافي فوري لإذابة الجلطة', 'العلاج الطبيعي والتأهيلي']
+            },
+
+            // --- ثانياً: أمراض الجهاز التنفسي والحساسية ---
+            {
+                id: 'd_asthma',
+                name: 'الربو (Asthma)',
+                category: 'respiratory',
+                catLabel: 'التنفس والحساسية',
+                icon: 'fa-lungs',
+                color: 'text-sky-500 bg-sky-50',
+                cause: 'عوامل وراثية، الحساسية من الغبار وحبوب اللقاح، وتلوث الهواء.',
+                symptoms: ['ضيق تنفس وصفير بالصدر', 'سعال يزداد ليلاً أو مع المجهود'],
+                treatment: ['بخاخات موسعة للشعب الهوائية', 'بخاخات الكورتيزون الوقائية']
+            },
+            {
+                id: 'd_copd',
+                name: 'الانسداد الرئوي المزمن',
+                category: 'respiratory',
+                catLabel: 'التنفس والحساسية',
+                icon: 'fa-lungs-virus',
+                color: 'text-slate-600 bg-slate-100',
+                cause: 'التدخين (السبب الأول)، والتعرض المستمر للأدخنة والغبار.',
+                symptoms: ['سعال مزمن مصحوب ببلغم', 'ضيق مستمر في التنفس'],
+                treatment: ['الإقلاع عن التدخين', 'موسعات الشعب والعلاج بالأكسجين']
+            },
+            {
+                id: 'd_sinusitis',
+                name: 'التهاب الجيوب الأنفية',
+                category: 'respiratory',
+                catLabel: 'التنفس والحساسية',
+                icon: 'fa-head-side-mask',
+                color: 'text-cyan-600 bg-cyan-50',
+                cause: 'عدوى فيروسية أو بكتيرية، الحساسية، أو انحراف الحاجز الأنفي.',
+                symptoms: ['صداع في مقدمة الرأس', 'احتقان الأنف', 'ألم حول العينين'],
+                treatment: ['بخاخات الأنف الملحية أو الستيرويدية', 'مضادات حيوية إذا كانت بكتيرية']
+            },
+            {
+                id: 'd_allergy',
+                name: 'الحساسية الموسمية',
+                category: 'respiratory',
+                catLabel: 'التنفس والحساسية',
+                icon: 'fa-wind',
+                color: 'text-sky-600 bg-sky-50',
+                cause: 'استجابة مناعية مفرطة تجاه حبوب اللقاح، الغبار، أو وبر الحيوانات.',
+                symptoms: ['عطاس متكرر وسيلان الأنف', 'حكة في العينين والأنف'],
+                treatment: ['مضادات الهيستامين', 'تجنب مسببات الحساسية قدر الإمكان']
+            },
+
+            // --- ثالثاً: أمراض الجهاز الهضمي ---
+            {
+                id: 'd_ibs',
+                name: 'القولون العصبي',
+                category: 'digestive',
+                catLabel: 'الجهاز الهضمي',
+                icon: 'fa-stomach',
+                color: 'text-amber-500 bg-amber-50',
+                cause: 'التوتر النفسي، نوعية الطعام، واضطراب حركة الأمعاء.',
+                symptoms: ['آلام وتقلصات في البطن', 'انتفاخ وغازات', 'إسهال أو إمساك متناوب'],
+                treatment: ['تعديل النظام الغذائي وإدارة التوتر', 'مضادات التقلصات عند اللزوم']
+            },
+            {
+                id: 'd_hpylori',
+                name: 'جرثومة المعدة',
+                category: 'digestive',
+                catLabel: 'الجهاز الهضمي',
+                icon: 'fa-bacterium',
+                color: 'text-orange-600 bg-orange-50',
+                cause: 'بكتيريا الملوية البوابية (H. pylori) وتنتقل عبر الطعام أو الماء الملوث.',
+                symptoms: ['حرقان وألم في أعلى البطن', 'غثيان وفقدان الشهية'],
+                treatment: ['كورس علاجي يجمع بين نوعين من المضادات الحيوية ومثبطات الحموضة']
+            },
+            {
+                id: 'd_gerd',
+                name: 'الارتجاع المعدي المريئي',
+                category: 'digestive',
+                catLabel: 'الجهاز الهضمي',
+                icon: 'fa-fire-flame-simple',
+                color: 'text-amber-600 bg-amber-50',
+                cause: 'ضعف عضلة المريء السفلية، السمنة، والأطعمة الدسمة والحارة.',
+                symptoms: ['حرقة المعدة (الحموضة)', 'ارتجاع سائل مر للفم', 'صعوبة البلع'],
+                treatment: ['تجنب الأكل قبل النوم وإنقاص الوزن', 'مضادات الحموضة']
+            },
+            {
+                id: 'd_fatty_liver',
+                name: 'الكبد الدهني',
+                category: 'digestive',
+                catLabel: 'الجهاز الهضمي',
+                icon: 'fa-shield-halved',
+                color: 'text-yellow-600 bg-yellow-50',
+                cause: 'السمنة، السكري، وارتفاع الدهون الثلاثية في الدم.',
+                symptoms: ['غالباً بدون أعراض', 'شعور بالتعب وثقل في الجانب الأيمن للبطن'],
+                treatment: ['إنقاص الوزن تدريجياً والرياضة', 'تقليل السكريات والدهون']
+            },
+            {
+                id: 'd_hemorrhoids',
+                name: 'البواسير',
+                category: 'digestive',
+                catLabel: 'الجهاز الهضمي',
+                icon: 'fa-circle-exclamation',
+                color: 'text-rose-500 bg-rose-50',
+                cause: 'الإمساك المزمن، الجلوس لفترات طويلة، والحمل.',
+                symptoms: ['ألم وحكة في منطقة الشرج', 'نزيف خفيف أثناء التبرز'],
+                treatment: ['الإكثار من الألياف والماء', 'المراهم الموضعية أو التدخل الجراحي']
+            },
+
+            // --- رابعاً: أمراض الدم والأمراض الوراثية والغذائية ---
+            {
+                id: 'd_anemia',
+                name: 'فقر الدم (نقص الحديد)',
+                category: 'blood',
+                catLabel: 'الدم والوراثة',
+                icon: 'fa-circle-dot',
+                color: 'text-rose-500 bg-rose-50',
+                cause: 'سوء التغذية، نقص الحديد، أو فقدان الدم (مثل غزارة الدورة الشهرية).',
+                symptoms: ['شحوب الوجه وإرهاق مستمر', 'دوخة وتساقط الشعر', 'تكسر الأظافر وضعفها'],
+                treatment: ['مكملات الحديد بعد تحليل الدم', 'تناول الأغذية الغنية بالحديد وفيتامين C']
+            },
+            {
+                id: 'd_vitd',
+                name: 'نقص فيتامين د',
+                category: 'blood',
+                catLabel: 'الدم والوراثة',
+                icon: 'fa-sun',
+                color: 'text-amber-500 bg-amber-50',
+                cause: 'قلة التعرض لأشعة الشمس رغم سطوعها، وسوء الامتصاص.',
+                symptoms: ['آلام في العظام والعضلات', 'خمول وتقلب المزاج'],
+                treatment: ['مكملات فيتامين (د) بجرعات يحددها الطبيب', 'التعرض الآمن للشمس']
+            },
+            {
+                id: 'd_thalassemia',
+                name: 'الثلاسيميا (فقر دم البحر المتوسط)',
+                category: 'blood',
+                catLabel: 'الدم والوراثة',
+                icon: 'fa-dna',
+                color: 'text-red-500 bg-red-50',
+                cause: 'مرض وراثي ينتقل من الوالدين الحاملين للجين (شائع في حوض المتوسط).',
+                symptoms: ['فقر دم شديد واصفرار الجلد', 'تأخر النمو في الحالات الكبرى'],
+                treatment: ['نقل الدم الدوري', 'أدوية طرد الحديد الزائد من الجسم']
+            },
+            {
+                id: 'd_sickle_cell',
+                name: 'فقر الدم المنجلي',
+                category: 'blood',
+                catLabel: 'الدم والوراثة',
+                icon: 'fa-droplet-slash',
+                color: 'text-red-600 bg-red-50',
+                cause: 'طفرة وراثية تؤثر على شكل كريات الدم الحمراء (ينتشر في الخليج وأفريقيا).',
+                symptoms: ['نوبات ألم حادة في العظام والمفاصل', 'فقر دم وتورم اليدين والقدمين'],
+                treatment: ['المسكنات والسوائل', 'دواء هيدروكسي يوريا ونقل الدم عند اللزوم']
+            },
+
+            // --- خامساً: الأمراض المعدية والفيروسية ---
+            {
+                id: 'd_flu',
+                name: 'الرشح ونزلات البرد',
+                category: 'virus',
+                catLabel: 'المعدية والفيروسات',
+                icon: 'fa-head-side-cough',
+                color: 'text-teal-500 bg-teal-50',
+                cause: 'عدوى فيروسية (غالباً فيروسات الأنف Rhinovirus) تنتقل عبر الرذاذ أو لمس الأسطح الملوثة.',
+                symptoms: ['سيلان أو انسداد الأنف', 'عطاس متكرر وألم خفيف في الحلق', 'سعال خفيف وإرهاق بسيط'],
+                treatment: ['الراحة التامة وشرب سوائل دافئة بكثرة', 'استنشاق بخار الماء واستخدام بخاخ محلول ملحي للأنف']
+            },
+            {
+                id: 'd_influenza',
+                name: 'الإنفلونزا الموسمية',
+                category: 'virus',
+                catLabel: 'المعدية والفيروسات',
+                icon: 'fa-virus',
+                color: 'text-teal-600 bg-teal-50',
+                cause: 'عدوى فيروسية تنتقل عبر الرذاذ التنفسي.',
+                symptoms: ['حمى وآلام في العضلات والمفاصل', 'صداع وسعال جاف'],
+                treatment: ['الراحة والسوائل وخافضات الحرارة', 'مضادات الفيروسات للحالات الشديدة']
+            },
+            {
+                id: 'd_covid',
+                name: 'فيروس كورونا (كوفيد-19)',
+                category: 'virus',
+                catLabel: 'المعدية والفيروسات',
+                icon: 'fa-virus-covid',
+                color: 'text-sky-600 bg-sky-50',
+                cause: 'فيروس SARS-CoV-2 ينتقل عبر الرذاذ التنفسي عند المخالطة القريبة.',
+                symptoms: ['حمى وسعال جاف وإرهاق', 'فقدان حاستي الشم أو التذوق أحياناً', 'ضيق في التنفس'],
+                treatment: ['العزل المنزلي والراحة وشرب السوائل', 'مراقبة الأكسجين ومراجعة الطبيب عند ضيق التنفس']
+            },
+            {
+                id: 'd_hepatitis',
+                name: 'التهاب الكبد الفيروسي (B و C)',
+                category: 'virus',
+                catLabel: 'المعدية والفيروسات',
+                icon: 'fa-viruses',
+                color: 'text-yellow-600 bg-yellow-50',
+                cause: 'نقل دم ملوث، أدوات حادة غير معقمة، أو الاتصال الجنسي.',
+                symptoms: ['إرهاق واصفرار العينين والجلد (يرقان)', 'بول داكن اللون'],
+                treatment: ['مضادات الفيروسات الحديثة (تحقق شفاءً تاماً لنوع C)', 'اللقاح للوقاية من B']
+            },
+            {
+                id: 'd_brucellosis',
+                name: 'الحمى المالطية (البروسيلا)',
+                category: 'virus',
+                catLabel: 'المعدية والفيروسات',
+                icon: 'fa-temperature-high',
+                color: 'text-orange-600 bg-orange-50',
+                cause: 'تناول الحليب غير المبستر ومشتقاته، أو مخالطة المواشي المصابة.',
+                symptoms: ['حمى متموجة وتعرق ليلي غزير', 'آلام شديدة في المفاصل والظهر'],
+                treatment: ['كورس طويل من المضادات الحيوية المركبة تحت إشراف طبي']
+            },
+            {
+                id: 'd_uti',
+                name: 'التهابات المسالك البولية',
+                category: 'virus',
+                catLabel: 'المعدية والفيروسات',
+                icon: 'fa-bacteria',
+                color: 'text-cyan-600 bg-cyan-50',
+                cause: 'عدوى بكتيرية (غالباً E. coli)، وقلة شرب الماء.',
+                symptoms: ['حرقة وألم أثناء التبول', 'رغبة ملحة ومتكررة', 'تغير لون البول'],
+                treatment: ['المضادات الحيوية المناسبة', 'الإكثار من شرب الماء']
+            },
+            {
+                id: 'd_gastroenteritis',
+                name: 'النزلات المعوية الحادة',
+                category: 'virus',
+                catLabel: 'المعدية والفيروسات',
+                icon: 'fa-bottle-water',
+                color: 'text-teal-500 bg-teal-50',
+                cause: 'عدوى فيروسية أو بكتيرية عبر الطعام أو الماء الملوث.',
+                symptoms: ['إسهال مائي وقيء ومغص', 'ارتفاع في درجة الحرارة'],
+                treatment: ['تعويض السوائل والأملاح (محلول الجفاف)', 'مضادات حيوية إذا لزم الأمر']
+            },
+
+            // --- الجلدية ---
+            {
+                id: 'd_vitiligo',
+                name: 'البهاق',
+                category: 'skin',
+                catLabel: 'الجلدية',
+                icon: 'fa-hand-dots',
+                color: 'text-blue-500 bg-blue-50',
+                cause: 'مرض مناعي ذاتي غير معدٍ، يهاجم فيه جهاز المناعة الخلايا المسؤولة عن صبغة الجلد (الميلانين).',
+                symptoms: ['ظهور بقع بيضاء ناعمة خالية من الصبغة على الجلد', 'قد يظهر حول الفم والعينين واليدين'],
+                treatment: ['كريمات الكورتيزون الموضعية أو مثبطات المناعة بوصفة طبيب', 'العلاج الضوئي وواقي الشمس']
+            },
+            {
+                id: 'd_itching',
+                name: 'الحكة الجلدية والتحسس',
+                category: 'skin',
+                catLabel: 'الجلدية',
+                icon: 'fa-allergies',
+                color: 'text-cyan-600 bg-cyan-50',
+                cause: 'جفاف الجلد، لدغات الحشرات، حساسية من أطعمة أو صابون، أو الإكزيما.',
+                symptoms: ['رغبة مستمرة في حك الجلد', 'احمرار أو طفح جلدي أو جفاف وتشققات'],
+                treatment: ['ترطيب الجلد باستمرار بكريمات خالية من العطور', 'كمادات باردة ومضادات الهيستامين']
+            },
+            {
+                id: 'd_eczema',
+                name: 'الإكزيما (التهاب الجلد التأتبي)',
+                category: 'skin',
+                catLabel: 'الجلدية',
+                icon: 'fa-shield-virus',
+                color: 'text-blue-400 bg-blue-50',
+                cause: 'عوامل وراثية وضعف حاجز الجلد الطبيعي مع محفزات بيئية كالغبار والمنظفات.',
+                symptoms: ['جفاف شديد وحكة تزداد ليلاً', 'بقع حمراء أو بنية وتقشر الجلد'],
+                treatment: ['الترطيب المكثف بعد الاستحمام مباشرة', 'تجنب الصابون القاسي واستخدام الكريمات الطبية']
+            },
+
+            // --- سادساً: أمراض العظام، الكلى، النفسية، والأسنان ---
+            {
+                id: 'd_osteoporosis',
+                name: 'هشاشة العظام',
+                category: 'general',
+                catLabel: 'العظام والكلى والنفسية',
+                icon: 'fa-bone',
+                color: 'text-slate-500 bg-slate-100',
+                cause: 'التقدم في العمر، نقص الكالسيوم وفيتامين د، وانقطاع الطمث لدى النساء.',
+                symptoms: ['ضعف العظام وسهولة تعرضها للكسور', 'آلام في الظهر'],
+                treatment: ['مكملات الكالسيوم وفيتامين د', 'أدوية تقوية العظام']
+            },
+            {
+                id: 'd_backpain',
+                name: 'آلام أسفل الظهر والانزلاق الغضروفي',
+                category: 'general',
+                catLabel: 'العظام والكلى والنفسية',
+                icon: 'fa-person-falling',
+                color: 'text-indigo-500 bg-indigo-50',
+                cause: 'الجلوس الخاطئ، حمل أوزان ثقيلة، وضعف عضلات الظهر.',
+                symptoms: ['ألم يمتد من أسفل الظهر إلى الساق (عرق النسا)', 'تنميل في الساق أو القدم'],
+                treatment: ['العلاج الطبيعي ومسكنات الألم', 'تقوية العضلات ونادراً الجراحة']
+            },
+            {
+                id: 'd_kidney_stones',
+                name: 'حصوات الكلى',
+                category: 'general',
+                catLabel: 'العظام والكلى والنفسية',
+                icon: 'fa-gem',
+                color: 'text-sky-600 bg-sky-50',
+                cause: 'قلة شرب الماء (خاصة في الأجواء الحارة)، وزيادة الأملاح في الغذاء.',
+                symptoms: ['ألم حاد ومفاجئ في الخاصرة والظهر', 'غثيان وأحياناً تغير لون البول'],
+                treatment: ['شرب كميات كبيرة من الماء ومسكنات', 'تفتيت الحصوات بالليزر أو الموجات']
+            },
+            {
+                id: 'd_depression',
+                name: 'الاكتئاب والقلق',
+                category: 'general',
+                catLabel: 'العظام والكلى والنفسية',
+                icon: 'fa-cloud-rain',
+                color: 'text-indigo-600 bg-indigo-50',
+                cause: 'ضغوط الحياة، الصدمات النفسية، واختلال كيمياء الدماغ.',
+                symptoms: ['حزن مستمر وفقدان الشغف', 'اضطراب النوم والشهية وتوتر دائم'],
+                treatment: ['العلاج النفسي (السلوكي المعرفي)', 'مضادات الاكتئاب والقلق بإشراف طبي']
+            },
+            {
+                id: 'd_hypothyroidism',
+                name: 'قصور الغدة الدرقية',
+                category: 'general',
+                catLabel: 'العظام والكلى والنفسية',
+                icon: 'fa-battery-quarter',
+                color: 'text-purple-500 bg-purple-50',
+                cause: 'أمراض المناعة الذاتية (هاشيموتو)، أو نقص اليود.',
+                symptoms: ['خمول شديد وزيادة الوزن', 'الشعور بالبرد وجفاف الجلد'],
+                treatment: ['تناول هرمون الغدة الدرقية التعويضي (ليفوثيروكسين) يومياً']
+            },
+            {
+                id: 'd_dental',
+                name: 'تسوس الأسنان وأمراض اللثة',
+                category: 'general',
+                catLabel: 'العظام والكلى والنفسية',
+                icon: 'fa-tooth',
+                color: 'text-sky-500 bg-sky-50',
+                cause: 'الإفراط في السكريات، وإهمال تنظيف الأسنان بالفرشاة والخيط.',
+                symptoms: ['ألم الأسنان عند تناول السكريات أو المشروبات الباردة', 'نزيف اللثة'],
+                treatment: ['حشوات الأسنان وتنظيف الجير', 'الالتزام بنظافة الفم اليومية']
+            },
+            {
+                id: 'd_migraine',
+                name: 'الصداع النصفي (الشقيقة)',
+                category: 'general',
+                catLabel: 'العظام والكلى والنفسية',
+                icon: 'fa-brain',
+                color: 'text-indigo-400 bg-indigo-50',
+                cause: 'تغيرات عصبية ووعائية في الدماغ تُحفز بقلة النوم، التوتر، أو أطعمة معينة.',
+                symptoms: ['ألم نابض غالباً في جانب واحد من الرأس', 'حساسية للضوء والأصوات وغثيان'],
+                treatment: ['الاستلقاء في غرفة مظلمة وهادئة وكمادات باردة', 'تنظيم النوم والمسكنات الموصوفة']
+            }
+        ];
+
+        // Update total count badge
+        document.getElementById('countAll').textContent = diseases.length + cancerTypes.length;
+
+        // 3. Login Handler with Smart Search Feedback
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const phone = document.getElementById('phoneInput').value.trim();
+            const condition = document.getElementById('conditionInput').value.trim();
+
+            if (!phone || !condition) return;
+
+            const q = condition.toLowerCase();
+            const matchedDisease = diseases.find(d => d.name.toLowerCase().includes(q) || d.catLabel.toLowerCase().includes(q));
+            const matchedCancer = cancerTypes.find(c => c.name.toLowerCase().includes(q)) || q.includes('سرطان');
+
+            const isFound = Boolean(matchedDisease || matchedCancer);
+
+            const msgModal = document.getElementById('messageModal');
+            const msgIconWrap = document.getElementById('msgIconWrap');
+            const msgIcon = document.getElementById('msgIcon');
+            const msgTitle = document.getElementById('msgTitle');
+            const msgBody = document.getElementById('msgBody');
+            const msgBtn = document.getElementById('msgConfirmBtn');
+
+            if (isFound) {
+                msgIconWrap.className = 'w-16 h-16 mx-auto mb-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl';
+                msgIcon.className = 'fa-solid fa-circle-check';
+                msgTitle.textContent = 'تفضل أهلاً بك!';
+                msgBody.textContent = `حالتك (${condition}) موجودة في تطبيق صحتي. تفضل بالدخول لعرض الأسباب، الأعراض، وطرق التحسن.`;
+                msgBtn.textContent = 'تفضل بالدخول';
+            } else {
+                msgIconWrap.className = 'w-16 h-16 mx-auto mb-4 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-3xl';
+                msgIcon.className = 'fa-solid fa-circle-info';
+                msgTitle.textContent = 'نعتذر منك';
+                msgBody.textContent = `للأسف مرضك (${condition}) مش موجود حالياً بس رح نضيفه قريباً. يمكنك تصفح باقي الأمراض الموجودة في التطبيق.`;
+                msgBtn.textContent = 'دخول للتطبيق';
+            }
+
+            msgModal.classList.remove('hidden');
+
+            msgBtn.onclick = function() {
+                msgModal.classList.add('hidden');
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('appHeader').classList.remove('hidden');
+                document.getElementById('dashboardScreen').classList.remove('hidden');
+                document.getElementById('userPhoneDisplay').textContent = phone;
+
+                const statusMsg = document.getElementById('statusMessage');
+                if (isFound) {
+                    statusMsg.textContent = `تم العثور على حالتك (${condition}) بنجاح. يمكنك الآن استعراض كافة التفاصيل وطرق التحسن.`;
+                } else {
+                    statusMsg.textContent = `حالتك (${condition}) قيد الإضافة قريباً. نتمنى لك دوام الصحة والعافية.`;
+                }
+
+                renderDiseases(diseases);
+
+                if (q.includes('سرطان')) {
+                    openCancerModal();
+                } else if (matchedDisease) {
+                    openDiseaseDetail(matchedDisease);
+                }
+            };
+        });
+
+        // 4. Render Diseases Grid
+        function renderDiseases(list) {
+            const grid = document.getElementById('diseasesGrid');
+            const emptyState = document.getElementById('emptyState');
+            grid.innerHTML = '';
+
+            if (list.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            list.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-3xl p-5 border border-slate-100 hover:border-medical-300 shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group';
+                card.onclick = () => openDiseaseDetail(item);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-12 h-12 rounded-2xl ${item.color} flex items-center justify-center text-xl group-hover:scale-105 transition">
+                                <i class="fa-solid ${item.icon}"></i>
+                            </div>
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">${item.catLabel}</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-800 group-hover:text-medical-700 transition mb-1.5">${item.name}</h3>
+                        <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">${item.cause}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-50 flex items-center justify-between text-xs font-bold text-medical-600">
+                        <span>عرض الأعراض وطرق التحسن</span>
+                        <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition"></i>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // 5. Category & Search Filtering
+        function filterCategory(cat, btnEl) {
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.className = 'cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-medical-50 hover:text-medical-700 transition';
+            });
+            if (btnEl) {
+                btnEl.className = 'cat-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-medical-600 text-white shadow-sm transition';
+            }
+
+            const cancerCard = document.getElementById('cancerFeatureCard');
+            if (cat === 'all') {
+                cancerCard.classList.remove('hidden');
+                renderDiseases(diseases);
+            } else if (cat === 'cancer') {
+                cancerCard.classList.remove('hidden');
+                renderDiseases([]);
+                document.getElementById('emptyState').classList.add('hidden');
+                openCancerModal();
+            } else {
+                cancerCard.classList.add('hidden');
+                renderDiseases(diseases.filter(d => d.category === cat));
+            }
+        }
+
+        function filterDiseases(query) {
+            const q = query.trim().toLowerCase();
+            const cancerCard = document.getElementById('cancerFeatureCard');
+            if (!q) {
+                cancerCard.classList.remove('hidden');
+                renderDiseases(diseases);
+                return;
+            }
+            if (q.includes('سرطان')) {
+                cancerCard.classList.remove('hidden');
+            } else {
+                cancerCard.classList.add('hidden');
+            }
+            const filtered = diseases.filter(d =>
+                d.name.toLowerCase().includes(q) ||
+                d.cause.toLowerCase().includes(q) ||
+                d.catLabel.toLowerCase().includes(q)
+            );
+            renderDiseases(filtered);
+        }
+
+        // 6. Open Cancer List Modal
+        function openCancerModal() {
+            const container = document.getElementById('cancerTypesContainer');
+            container.innerHTML = '';
+
+            cancerTypes.forEach(c => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl p-4 border border-medical-100 hover:border-medical-400 shadow-sm hover:shadow-md transition cursor-pointer';
+                card.onclick = () => {
+                    closeModal('cancerListModal');
+                    openDiseaseDetail({
+                        name: c.name,
+                        catLabel: 'الأورام والسرطان',
+                        cause: c.cause,
+                        symptoms: c.symptoms,
+                        treatment: c.treatment,
+                        survival: c.survival,
+                        survivalPercent: c.survivalPercent
+                    });
+                };
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="font-extrabold text-slate-800">${c.name}</h4>
+                        <span class="text-xs font-extrabold text-medical-700 bg-medical-50 px-2.5 py-1 rounded-full border border-medical-100">نجاة: ${c.survival}</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-2">
+                        <div class="h-full bg-gradient-to-l from-medical-500 to-medical-300 rounded-full" style="width: ${c.survivalPercent}%"></div>
+                    </div>
+                    <p class="text-[11px] text-slate-500 line-clamp-2">${c.cause}</p>
+                `;
+                container.appendChild(card);
+            });
+
+            document.getElementById('cancerListModal').classList.remove('hidden');
+        }
+
+        // 7. Open Single Disease Detail Modal
+        function openDiseaseDetail(item) {
+            document.getElementById('detailCategory').textContent = item.catLabel;
+            document.getElementById('detailTitle').textContent = item.name;
+            document.getElementById('detailCause').textContent = item.cause;
+
+            const survivalBox = document.getElementById('detailSurvivalBox');
+            if (item.survival) {
+                survivalBox.classList.remove('hidden');
+                document.getElementById('detailSurvivalText').textContent = item.survival;
+                setTimeout(() => {
+                    document.getElementById('detailSurvivalBar').style.width = item.survivalPercent + '%';
+                }, 100);
+            } else {
+                survivalBox.classList.add('hidden');
+            }
+
+            document.getElementById('detailSymptoms').innerHTML = item.symptoms.map(s => `<li>${s}</li>`).join('');
+            document.getElementById('detailTreatment').innerHTML = item.treatment.map(t => `<li>${t}</li>`).join('');
+
+            document.getElementById('diseaseDetailModal').classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // 8. Smart Fuzzy Symptom Checker
+        let allItemsCache = [];
+
+        function openSymptomResultById(id) {
+            const item = allItemsCache.find(x => x.id === id);
+            if (item) {
+                openDiseaseDetail(item);
+            }
+        }
+
+        function checkSymptoms(query) {
+            const resultsBox = document.getElementById('symptomResults');
+            const q = (query || '').trim().toLowerCase();
+            if (!q || q.length < 2) {
+                resultsBox.classList.add('hidden');
+                resultsBox.innerHTML = '';
+                return;
+            }
+
+            const normalize = (str) => str
+                .toLowerCase()
+                .replace(/[أإآ]/g, 'ا')
+                .replace(/ة/g, 'ه')
+                .replace(/ى/g, 'ي')
+                .replace(/[\u064B-\u0652]/g, '');
+
+            const synonyms = [
+                { match: ['اظافر', 'ظفر', 'تتكسر', 'هشاشه'], add: 'تكسر الاظافر ضعفها' },
+                { match: ['سخن', 'سخونه', 'حراره', 'حمي'], add: 'حمى ارتفاع حراره' },
+                { match: ['كحه', 'سعال', 'بكح'], add: 'سعال' },
+                { match: ['تعب', 'ارهاق', 'خمول', 'دوخه', 'دايخ'], add: 'ارهاق تعب دوخه' },
+                { match: ['حكه', 'بحك', 'احمرار', 'طفح'], add: 'حكه احمرار طفح جلدي' },
+                { match: ['معده', 'بطن', 'حرقه', 'مغص', 'قولون'], add: 'الم حرقة المعده بطن تقلصات' },
+                { match: ['راس', 'صداع', 'شقيقه'], add: 'صداع الم الراس' },
+                { match: ['شعر', 'تساقط'], add: 'تساقط الشعر' },
+                { match: ['نفس', 'تنفس', 'ضيق', 'اختناق'], add: 'ضيق في التنفس' },
+                { match: ['ظهر', 'خاصره', 'غضروف', 'عظم'], add: 'الم اسفل الظهر خاصره عظام' },
+                { match: ['سن', 'اسنان', 'لثه', 'ضرس'], add: 'الم الاسنان نزيف اللثه' },
+                { match: ['بول', 'تبول', 'حرقان'], add: 'حرقه اثناء التبول بول' }
+            ];
+
+            let expandedQuery = normalize(q);
+            synonyms.forEach(s => {
+                if (s.match.some(m => expandedQuery.includes(m))) {
+                    expandedQuery += ' ' + normalize(s.add);
+                }
+            });
+
+            const keywords = expandedQuery.split(/[\s،,]+/).filter(w => w.length >= 2);
+            allItemsCache = [
+                ...diseases,
+                ...cancerTypes.map(c => ({
+                    ...c,
+                    catLabel: 'الأورام والسرطان',
+                    icon: 'fa-ribbon',
+                    color: 'text-sky-600 bg-sky-50'
+                }))
+            ];
+
+            const scored = allItemsCache.map(item => {
+                const haystack = normalize(item.name + ' ' + item.cause + ' ' + item.symptoms.join(' '));
+                let score = 0;
+                keywords.forEach(kw => {
+                    if (haystack.includes(kw)) score += 3;
+                    else if (kw.length >= 3 && haystack.includes(kw.substring(0, 3))) score += 1;
+                });
+                return { item, score };
+            }).filter(entry => entry.score > 0)
+              .sort((a, b) => b.score - a.score)
+              .slice(0, 5);
+
+            resultsBox.classList.remove('hidden');
+            if (scored.length === 0) {
+                resultsBox.innerHTML = `<p class="text-sm text-slate-500 text-center py-2">لم نجد تطابقاً دقيقاً لهذه الأعراض، جرب كتابة كلمات أبسط مثل: حرارة، سعال، حكة، صداع، ظهر، أسنان، بول.</p>`;
+                return;
+            }
+
+            resultsBox.innerHTML = `<p class="text-xs font-bold text-medical-700 mb-2">النتائج الأقرب لأعراضك (اضغط لعرض التفاصيل الكاملة):</p>` +
+                scored.map(({ item }) => `
+                    <div onclick="openSymptomResultById('${item.id}')" class="p-3 rounded-2xl bg-medical-50/70 hover:bg-medical-100 border border-medical-100 cursor-pointer flex items-center justify-between transition">
+                        <div>
+                            <h4 class="font-extrabold text-sm text-slate-800">${item.name}</h4>
+                            <p class="text-[11px] text-slate-500 line-clamp-1">${item.symptoms.slice(0, 2).join(' • ')}</p>
+                        </div>
+                        <span class="text-xs font-bold text-medical-600 bg-white px-3 py-1 rounded-full border border-medical-100 shrink-0">عرض التفاصيل</span>
+                    </div>
+                `).join('');
+        }
+
+        function goHome() {
+            document.getElementById('dashboardSearch').value = '';
+            document.getElementById('cancerFeatureCard').classList.remove('hidden');
+            const firstBtn = document.querySelector('#categoryTabs button');
+            filterCategory('all', firstBtn);
+        }
+
+        function logout() {
+            document.getElementById('appHeader').classList.add('hidden');
+            document.getElementById('dashboardScreen').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('loginForm').reset();
+        }
+    </script>
+</body>
+</html>
