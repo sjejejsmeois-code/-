@@ -2,7 +2,6 @@
 <html lang="ar" dir="rtl">
 <head>
     <title>صحتي | رفيقك الطبي الذكي</title>
-    <meta name="description" content="تطبيق صحتي: موسوعتك الطبية الشاملة لأكثر من 140 مرضاً وحالة صحية، تشمل أنواع السرطان ونسب النجاة، فاحص الأعراض الذكي، وطرق العلاج والوقاية.">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Tailwind CSS -->
@@ -47,6 +46,35 @@
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
+        /* Fingerprint scanner animation */
+        .fp-scanner-line {
+            position: absolute;
+            left: 12%;
+            right: 12%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #38bdf8, #0284c7, #38bdf8, transparent);
+            box-shadow: 0 0 12px #38bdf8;
+            border-radius: 9999px;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .fp-scanning .fp-scanner-line {
+            opacity: 1;
+            animation: scanMove 0.9s ease-in-out infinite;
+        }
+        @keyframes scanMove {
+            0% { top: 15%; }
+            50% { top: 82%; }
+            100% { top: 15%; }
+        }
+        .fp-ring-pulse {
+            animation: ringPulse 2.2s infinite;
+        }
+        @keyframes ringPulse {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            70% { transform: scale(1.18); opacity: 0; }
+            100% { transform: scale(1.18); opacity: 0; }
+        }
         /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
@@ -87,8 +115,8 @@
             <!-- User Status & Logout -->
             <div class="flex items-center gap-3">
                 <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-full border border-emerald-200">
-                    <i class="fa-solid fa-circle-check"></i>
-                    متصل | موسوعة صحتي
+                    <i class="fa-solid fa-fingerprint"></i>
+                    تم التحقق بالبصمة
                 </span>
                 <button onclick="logout()" class="text-sm font-semibold text-slate-500 hover:text-red-500 transition flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-red-50">
                     <i class="fa-solid fa-right-from-bracket"></i>
@@ -101,7 +129,7 @@
     <!-- Main Container -->
     <main class="flex-1 flex flex-col">
 
-        <!-- ================= SCREEN 1: DIRECT LOGIN SCREEN ================= -->
+        <!-- ================= SCREEN 1: FINGERPRINT LOGIN SCREEN ================= -->
         <section id="loginScreen" class="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-medical-50 via-white to-medical-100">
             <!-- Top Brand Banner -->
             <div class="w-full max-w-4xl bg-white/90 backdrop-blur-md rounded-3xl shadow-md shadow-medical-200/40 border border-medical-100 px-6 py-5 mb-6 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-4 fade-in">
@@ -127,14 +155,11 @@
                 </span>
             </div>
 
-            <!-- Centered Direct Access Card -->
+            <!-- Centered Fingerprint Access Card -->
             <div class="w-full max-w-md bg-white rounded-3xl shadow-xl shadow-medical-200/50 border border-medical-100 p-6 sm:p-8 text-center fade-in">
-                <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-medical-50 text-medical-600 flex items-center justify-center text-3xl border border-medical-100 shadow-sm">
-                    <i class="fa-solid fa-notes-medical"></i>
-                </div>
-                <div class="mb-6">
-                    <h2 class="text-2xl font-extrabold text-slate-800">الدخول إلى تطبيق صحتي</h2>
-                    <p class="text-slate-400 text-xs sm:text-sm mt-1">اضغط على الزر بالأسفل لفتح الموسوعة الطبية الشاملة مباشرة</p>
+                <div class="mb-5">
+                    <h2 class="text-2xl font-extrabold text-slate-800">الدخول السريع بالبصمة</h2>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-1">اضغط على البصمة بالأسفل لفتح تطبيق صحتي مباشرة</p>
                 </div>
 
                 <!-- Optional quick condition search -->
@@ -142,22 +167,36 @@
                     <label for="conditionInput" class="block text-xs font-bold text-slate-600 mb-1.5">ابحث عن حالتك الصحية (اختياري)</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-medical-500">
-                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <i class="fa-solid fa-notes-medical"></i>
                         </span>
                         <input type="text" id="conditionInput" placeholder="مثال: سكري، سرطان، صداع، ربو، بهاق..."
-                            onkeydown="if(event.key==='Enter') enterApp()"
                             class="w-full pr-10 pl-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-medical-400 focus:bg-white transition text-sm font-semibold">
                     </div>
                 </div>
 
-                <!-- Single Direct Login Button -->
-                <button type="button" id="enterBtn" onclick="enterApp()"
-                    class="w-full py-4 px-8 bg-gradient-to-l from-medical-600 to-medical-400 hover:from-medical-700 hover:to-medical-500 text-white font-extrabold rounded-2xl shadow-lg shadow-medical-300/50 transition transform active:scale-95 flex items-center justify-center gap-2.5 text-lg cursor-pointer focus:outline-none focus:ring-4 focus:ring-medical-200">
-                    <i class="fa-solid fa-hand-pointer"></i>
-                    <span>اضغط للدخول</span>
-                </button>
+                <!-- Fingerprint Button Area -->
+                <div class="flex flex-col items-center justify-center my-4">
+                    <div class="relative flex items-center justify-center">
+                        <!-- Animated Outer Pulse Ring -->
+                        <span id="fpPulseRing" class="absolute w-32 h-32 rounded-full bg-medical-200/60 fp-ring-pulse"></span>
+                        <!-- Interactive Fingerprint Button -->
+                        <button type="button" id="fingerprintBtn" onclick="startFingerprintLogin()"
+                            class="relative w-28 h-28 rounded-full bg-gradient-to-br from-medical-50 to-white border-4 border-medical-400 hover:border-medical-500 shadow-lg shadow-medical-300/50 flex items-center justify-center text-medical-600 hover:text-medical-700 transition-all duration-300 active:scale-95 overflow-hidden cursor-pointer focus:outline-none focus:ring-4 focus:ring-medical-200">
+                            <i id="fpIcon" class="fa-solid fa-fingerprint text-6xl transition-all duration-300"></i>
+                            <div class="fp-scanner-line"></div>
+                        </button>
+                    </div>
 
-                <div class="mt-6 pt-4 border-t border-slate-100 text-center">
+                    <button type="button" onclick="startFingerprintLogin()"
+                        class="mt-5 px-8 py-3 bg-gradient-to-l from-medical-600 to-medical-400 hover:from-medical-700 hover:to-medical-500 text-white font-extrabold rounded-2xl shadow-lg shadow-medical-300/50 transition transform active:scale-95 flex items-center gap-2 text-base">
+                        <i class="fa-solid fa-hand-pointer"></i>
+                        <span id="fpBtnText">اضغط هنا للدخول</span>
+                    </button>
+
+                    <p id="fpStatusText" class="text-xs font-bold text-medical-600 mt-3 h-5"></p>
+                </div>
+
+                <div class="mt-4 pt-4 border-t border-slate-100 text-center">
                     <p class="text-[11px] text-slate-400 leading-relaxed">
                         <i class="fa-solid fa-shield-heart text-medical-400 ml-1"></i>
                         المعلومات المقدمة للأغراض التوعوية فقط ولا تغني عن استشارة الطبيب المختص.
@@ -182,44 +221,6 @@
                         class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-white/95 text-slate-800 placeholder-slate-400 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-white shadow-inner">
                     <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-medical-500"></i>
                 </div>
-            </div>
-
-            <!-- Updates Note Banner -->
-            <div id="updatesNoteBanner" class="mb-6 bg-emerald-50 border border-emerald-200 rounded-3xl p-4 sm:p-5 flex items-start gap-3 shadow-sm">
-                <div class="w-10 h-10 shrink-0 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg">
-                    <i class="fa-solid fa-bullhorn"></i>
-                </div>
-                <div class="flex-1">
-                    <h4 class="text-sm sm:text-base font-extrabold text-emerald-800 mb-1">ملاحظة التحديث الجديد في تطبيق صحتي</h4>
-                    <p class="text-xs sm:text-sm text-emerald-700 leading-relaxed">
-                        تم تسهيل الدخول ليصبح مباشرة عبر زر <strong>اضغط للدخول</strong> بدلاً من البصمة، وتوسيع الموسوعة الطبية بإضافة <strong>أكثر من 100 مرض وحالة صحية جديدة</strong> تشمل الأعصاب والعيون والأنف والأذن والحنجرة والقلب والجهاز الهضمي والدم والجلدية، بالإضافة إلى <strong>أداة البحث الفوري عن طرق العلاج والوقاية</strong> بالأسفل.
-                    </p>
-                </div>
-                <button onclick="document.getElementById('updatesNoteBanner').classList.add('hidden')" class="text-emerald-500 hover:text-emerald-700 transition p-1" title="إخفاء الملاحظة">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <!-- Direct Disease Treatment & Prevention Finder -->
-            <div class="mb-6 bg-white rounded-3xl p-5 border-2 border-emerald-200 shadow-sm">
-                <div class="flex items-center gap-2 mb-3">
-                    <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">
-                        <i class="fa-solid fa-kit-medical"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-base font-extrabold text-slate-800">البحث السريع عن طرق العلاج والوقاية</h3>
-                        <p class="text-xs text-slate-500">اكتب اسم مرضك مباشرة (مثال: سكري، صداع نصفي، ربو، بهاق، حصوات الكلى) وسنعرض لك فوراً طرق العلاج والوقاية.</p>
-                    </div>
-                </div>
-                <div class="flex flex-col sm:flex-row gap-2.5">
-                    <input type="text" id="treatmentLookupInput" oninput="lookupTreatment(this.value)" placeholder="اكتب اسم المرض هنا..."
-                        class="flex-1 px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:bg-white transition">
-                    <button onclick="lookupTreatment(document.getElementById('treatmentLookupInput').value)" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl text-sm transition flex items-center justify-center gap-2 shrink-0">
-                        <i class="fa-solid fa-prescription-bottle-medical"></i>
-                        <span>عرض العلاج والوقاية</span>
-                    </button>
-                </div>
-                <div id="treatmentLookupResult" class="hidden mt-4 pt-4 border-t border-slate-100"></div>
             </div>
 
             <!-- Smart Symptom Checker Bar -->
@@ -277,4 +278,21 @@
                     <i class="fa-solid fa-hand-dots text-blue-500 ml-1"></i> الجلدية
                 </button>
                 <button onclick="filterCategory('general', this)" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-medical-50 hover:text-medical-700 transition">
-                    <i class="fa-solid fa-bone text-indigo-500 ml-1"></i> العظام والكلى والنفسي
+                    <i class="fa-solid fa-bone text-indigo-500 ml-1"></i> العظام والكلى والنفسية
+                </button>
+            </div>
+
+            <!-- Main Cancer Feature Card -->
+            <div id="cancerFeatureCard" onclick="openCancerModal()" class="mb-8 cursor-pointer group bg-white rounded-3xl p-6 border-2 border-medical-200 hover:border-medical-400 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col sm:flex-row items-center gap-6">
+                <div class="w-16 h-16 shrink-0 rounded-2xl bg-medical-100 text-medical-600 flex items-center justify-center text-3xl group-hover:scale-110 transition">
+                    <i class="fa-solid fa-ribbon"></i>
+                </div>
+                <div class="flex-1 text-center sm:text-right">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-medical-50 text-medical-700 text-xs font-bold mb-1">
+                        <span class="w-2 h-2 rounded-full bg-medical-500 animate-pulse"></span>
+                        دليل تفاعلي شامل
+                    </div>
+                    <h3 class="text-xl font-extrabold text-slate-800 group-hover:text-medical-700 transition">السرطان وأنواعه (10 أنواع مع نسب النجاة)</h3>
+                    <p class="text-sm text-slate-500 mt-1">اضغط هنا لعرض جميع أنواع السرطان، نسب النجاة الحقيقية عالمياً، الأعراض، وطرق العلاج والتحسن.</p>
+                </div>
+                <div class="shrink-0 w-10 h-10 rounded-full bg-medical-50 text-medical-600 flex items-center jus
