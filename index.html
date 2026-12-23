@@ -1,12 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <title>صحتي محمد عدنان | رفيقك الطبي الذكي</title>
-   
-    <meta charset="UTF-8">
-  
+ <title>صحتي محمد عدنان | رفيقك الطبي الذكي</title>   <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <!-- Tailwind CSS -->
+    
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Cairo for crisp Arabic medical typography -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -48,35 +46,6 @@
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        /* Fingerprint scanner animation */
-        .fp-scanner-line {
-            position: absolute;
-            left: 12%;
-            right: 12%;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, #38bdf8, #0284c7, #38bdf8, transparent);
-            box-shadow: 0 0 12px #38bdf8;
-            border-radius: 9999px;
-            opacity: 0;
-            pointer-events: none;
-        }
-        .fp-scanning .fp-scanner-line {
-            opacity: 1;
-            animation: scanMove 0.9s ease-in-out infinite;
-        }
-        @keyframes scanMove {
-            0% { top: 15%; }
-            50% { top: 82%; }
-            100% { top: 15%; }
-        }
-        .fp-ring-pulse {
-            animation: ringPulse 2.2s infinite;
-        }
-        @keyframes ringPulse {
-            0% { transform: scale(0.95); opacity: 0.7; }
-            70% { transform: scale(1.18); opacity: 0; }
-            100% { transform: scale(1.18); opacity: 0; }
-        }
         /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
@@ -98,6 +67,7 @@
             <!-- Logo -->
             <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
                 <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-medical-600 to-medical-400 flex items-center justify-center text-white shadow-md shadow-medical-200">
+                    <!-- Professional Doctor Examining Logo SVG -->
                     <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <circle cx="24" cy="18" r="8" fill="white"/>
                         <path d="M12 42c0-7.732 5.373-14 12-14s12 6.268 12 14v6H12v-6z" fill="white" fill-opacity="0.95"/>
@@ -114,12 +84,9 @@
                 </div>
             </div>
 
-            <!-- User Status & Logout -->
+            <!-- User Info & Logout -->
             <div class="flex items-center gap-3">
-                <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-full border border-emerald-200">
-                    <i class="fa-solid fa-fingerprint"></i>
-                    تم التحقق بالبصمة
-                </span>
+                <span id="userPhoneDisplay" class="hidden sm:inline-block text-xs font-bold bg-medical-50 text-medical-700 px-3 py-1.5 rounded-full border border-medical-100" dir="ltr"></span>
                 <button onclick="logout()" class="text-sm font-semibold text-slate-500 hover:text-red-500 transition flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-red-50">
                     <i class="fa-solid fa-right-from-bracket"></i>
                     <span class="hidden sm:inline">خروج</span>
@@ -131,9 +98,9 @@
     <!-- Main Container -->
     <main class="flex-1 flex flex-col">
 
-        <!-- ================= SCREEN 1: FINGERPRINT LOGIN SCREEN ================= -->
-        <section id="loginScreen" class="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-medical-50 via-white to-medical-100">
-            <!-- Top Brand Banner -->
+        <!-- ================= SCREEN 1: LOGIN SCREEN ================= -->
+        <section id="loginScreen" class="flex-1 flex flex-col items-center justify-start p-4 sm:p-6 bg-gradient-to-br from-medical-50 via-white to-medical-100">
+            <!-- Top Full-Width Brand Banner -->
             <div class="w-full max-w-4xl bg-white/90 backdrop-blur-md rounded-3xl shadow-md shadow-medical-200/40 border border-medical-100 px-6 py-5 mb-6 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-4 fade-in">
                 <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-right">
                     <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-2xl bg-gradient-to-tr from-medical-600 to-medical-400 flex items-center justify-center text-white shadow-lg shadow-medical-300/60 border-2 border-white">
@@ -149,7 +116,7 @@
                     </div>
                     <div>
                         <h1 class="text-2xl sm:text-3xl font-extrabold text-medical-700 leading-tight">تطبيق صحتي</h1>
-                        <p class="text-slate-500 text-xs sm:text-sm font-medium mt-0.5">موسوعتك الطبية الشاملة لأكثر من 140 مرضاً وحالة صحية</p>
+                        <p class="text-slate-500 text-xs sm:text-sm font-medium mt-0.5">بوابتك الطبية الموثوقة لمعرفة الأمراض وطرق التحسن</p>
                     </div>
                 </div>
                 <span class="text-xs font-bold text-medical-600 bg-medical-50 px-3.5 py-1.5 rounded-full border border-medical-100 shrink-0">
@@ -157,48 +124,45 @@
                 </span>
             </div>
 
-            <!-- Centered Fingerprint Access Card -->
-            <div class="w-full max-w-md bg-white rounded-3xl shadow-xl shadow-medical-200/50 border border-medical-100 p-6 sm:p-8 text-center fade-in">
-                <div class="mb-5">
-                    <h2 class="text-2xl font-extrabold text-slate-800">الدخول السريع بالبصمة</h2>
-                    <p class="text-slate-400 text-xs sm:text-sm mt-1">اضغط على البصمة بالأسفل لفتح تطبيق صحتي مباشرة</p>
+            <!-- Centered Login Form Card -->
+            <div class="w-full max-w-md bg-white rounded-3xl shadow-xl shadow-medical-200/50 border border-medical-100 p-6 sm:p-8 fade-in">
+                <div class="text-center mb-6">
+                    <h2 class="text-xl font-extrabold text-slate-800">تسجيل الدخول</h2>
+                    <p class="text-slate-400 text-xs mt-1">أدخل رقم هاتفك وحالتك الصحية للدخول إلى دليلك الطبي</p>
                 </div>
 
-                <!-- Optional quick condition search -->
-                <div class="mb-6 text-right">
-                    <label for="conditionInput" class="block text-xs font-bold text-slate-600 mb-1.5">ابحث عن حالتك الصحية (اختياري)</label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-medical-500">
-                            <i class="fa-solid fa-notes-medical"></i>
-                        </span>
-                        <input type="text" id="conditionInput" placeholder="مثال: سكري، سرطان، صداع، ربو، بهاق..."
-                            class="w-full pr-10 pl-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-medical-400 focus:bg-white transition text-sm font-semibold">
-                    </div>
-                </div>
-
-                <!-- Fingerprint Button Area -->
-                <div class="flex flex-col items-center justify-center my-4">
-                    <div class="relative flex items-center justify-center">
-                        <!-- Animated Outer Pulse Ring -->
-                        <span id="fpPulseRing" class="absolute w-32 h-32 rounded-full bg-medical-200/60 fp-ring-pulse"></span>
-                        <!-- Interactive Fingerprint Button -->
-                        <button type="button" id="fingerprintBtn" onclick="startFingerprintLogin()"
-                            class="relative w-28 h-28 rounded-full bg-gradient-to-br from-medical-50 to-white border-4 border-medical-400 hover:border-medical-500 shadow-lg shadow-medical-300/50 flex items-center justify-center text-medical-600 hover:text-medical-700 transition-all duration-300 active:scale-95 overflow-hidden cursor-pointer focus:outline-none focus:ring-4 focus:ring-medical-200">
-                            <i id="fpIcon" class="fa-solid fa-fingerprint text-6xl transition-all duration-300"></i>
-                            <div class="fp-scanner-line"></div>
-                        </button>
+                <form id="loginForm" class="space-y-5">
+                    <div>
+                        <label for="phoneInput" class="block text-sm font-bold text-slate-700 mb-2">رقم الهاتف</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 right-0 pr-4 flex items-center text-medical-500">
+                                <i class="fa-solid fa-phone"></i>
+                            </span>
+                            <input type="tel" id="phoneInput" placeholder="07xxxxxxxx" dir="ltr" required
+                                class="w-full pr-11 pl-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-medical-400 focus:bg-white transition text-right font-semibold tracking-wider">
+                        </div>
                     </div>
 
-                    <button type="button" onclick="startFingerprintLogin()"
-                        class="mt-5 px-8 py-3 bg-gradient-to-l from-medical-600 to-medical-400 hover:from-medical-700 hover:to-medical-500 text-white font-extrabold rounded-2xl shadow-lg shadow-medical-300/50 transition transform active:scale-95 flex items-center gap-2 text-base">
-                        <i class="fa-solid fa-hand-pointer"></i>
-                        <span id="fpBtnText">اضغط هنا للدخول</span>
+                    <div>
+                        <label for="conditionInput" class="block text-sm font-bold text-slate-700 mb-2">ما هي حالتك الصحية؟</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 right-0 pr-4 flex items-center text-medical-500">
+                                <i class="fa-solid fa-notes-medical"></i>
+                            </span>
+                            <input type="text" id="conditionInput" placeholder="مثال: سكري، سرطان، قولون، ربو، بهاق..." required
+                                class="w-full pr-11 pl-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-medical-400 focus:bg-white transition font-semibold">
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1.5">اكتب اسم المرض وسنبحث عنه فوراً في قاعدة بياناتنا الطبية.</p>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-3.5 px-6 bg-gradient-to-l from-medical-600 to-medical-400 hover:from-medical-700 hover:to-medical-500 text-white font-bold rounded-2xl shadow-lg shadow-medical-300/50 transition transform active:scale-[0.98] flex items-center justify-center gap-2">
+                        <span>دخول إلى صحتي</span>
+                        <i class="fa-solid fa-arrow-left"></i>
                     </button>
+                </form>
 
-                    <p id="fpStatusText" class="text-xs font-bold text-medical-600 mt-3 h-5"></p>
-                </div>
-
-                <div class="mt-4 pt-4 border-t border-slate-100 text-center">
+                <div class="mt-6 pt-5 border-t border-slate-100 text-center">
                     <p class="text-[11px] text-slate-400 leading-relaxed">
                         <i class="fa-solid fa-shield-heart text-medical-400 ml-1"></i>
                         المعلومات المقدمة للأغراض التوعوية فقط ولا تغني عن استشارة الطبيب المختص.
@@ -233,11 +197,11 @@
                     </div>
                     <div>
                         <h3 class="text-base font-extrabold text-slate-800">فاحص الأعراض الذكي</h3>
-                        <p class="text-xs text-slate-500">اكتب الأعراض التي تشعر بها (مثل: صداع، حرارة، حكة، سعال، حرقة، ألم ظهر، دوخة) وسنحدد لك المرض الأقرب بدقة.</p>
+                        <p class="text-xs text-slate-500">اكتب الأعراض التي تشعر بها (مثل: صداع، حرارة، حكة، سعال، حرقة، ألم ظهر) وسنحدد لك المرض الأقرب بدقة.</p>
                     </div>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-2.5">
-                    <input type="text" id="symptomInput" oninput="checkSymptoms(this.value)" placeholder="مثال: عندي حكة واحمرار، أو حرقة في المعدة، أو ألم في الأذن..."
+                    <input type="text" id="symptomInput" oninput="checkSymptoms(this.value)" placeholder="مثال: عندي حكة واحمرار، أو حرقة في المعدة، أو ألم أسفل الظهر..."
                         class="flex-1 px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-medical-400 focus:bg-white transition">
                     <button onclick="checkSymptoms(document.getElementById('symptomInput').value)" class="px-6 py-3 bg-medical-600 hover:bg-medical-700 text-white font-bold rounded-2xl text-sm transition flex items-center justify-center gap-2 shrink-0">
                         <i class="fa-solid fa-magnifying-glass-chart"></i>
@@ -247,7 +211,7 @@
                 <div id="symptomResults" class="hidden mt-4 pt-4 border-t border-slate-100 space-y-2.5"></div>
             </div>
 
-            <!-- Category Tabs -->
+            <!-- Category Tabs (Updated to include all medical sections) -->
             <div class="flex flex-wrap items-center gap-2 mb-6" id="categoryTabs">
                 <button onclick="filterCategory('all', this)" class="cat-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-medical-600 text-white shadow-sm transition">
                     الكل (<span id="countAll">0</span>)
@@ -264,14 +228,8 @@
                 <button onclick="filterCategory('digestive', this)" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-medical-50 hover:text-medical-700 transition">
                     <i class="fa-solid fa-fire-flame-simple text-amber-500 ml-1"></i> الجهاز الهضمي
                 </button>
-                <button onclick="filterCategory('neuro', this)" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-medical-50 hover:text-medical-700 transition">
-                    <i class="fa-solid fa-brain text-purple-500 ml-1"></i> الأعصاب والدماغ
-                </button>
-                <button onclick="filterCategory('ent_eye', this)" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-medical-50 hover:text-medical-700 transition">
-                    <i class="fa-solid fa-eye text-cyan-500 ml-1"></i> العيون والأنف والأذن
-                </button>
                 <button onclick="filterCategory('blood', this)" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-medical-50 hover:text-medical-700 transition">
-                    <i class="fa-solid fa-droplet text-red-500 ml-1"></i> الدم والوراثة والغدد
+                    <i class="fa-solid fa-droplet text-red-500 ml-1"></i> الدم والوراثة
                 </button>
                 <button onclick="filterCategory('virus', this)" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-medical-50 hover:text-medical-700 transition">
                     <i class="fa-solid fa-virus text-teal-500 ml-1"></i> المعدية والفيروسات
@@ -297,4 +255,41 @@
                     <h3 class="text-xl font-extrabold text-slate-800 group-hover:text-medical-700 transition">السرطان وأنواعه (10 أنواع مع نسب النجاة)</h3>
                     <p class="text-sm text-slate-500 mt-1">اضغط هنا لعرض جميع أنواع السرطان، نسب النجاة الحقيقية عالمياً، الأعراض، وطرق العلاج والتحسن.</p>
                 </div>
-                <div class="shrink-0 w-10 h-10 rounded-full bg-medical-50 text-medical-600 flex items-center jus
+                <div class="shrink-0 w-10 h-10 rounded-full bg-medical-50 text-medical-600 flex items-center justify-center group-hover:bg-medical-600 group-hover:text-white transition">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </div>
+            </div>
+
+            <!-- Diseases Grid -->
+            <div id="diseasesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Populated by JavaScript -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-100">
+                <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-magnifying-glass-minus"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-700">لم نجد هذا المرض حالياً</h3>
+                <p class="text-sm text-slate-400 mt-1">للأسف مرضك غير موجود حالياً، ولكن سنعمل على إضافته قريباً إلى التطبيق.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= MODAL: CUSTOM MESSAGE BOX ================= -->
+    <div id="messageModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl fade-in border border-medical-100">
+            <div id="msgIconWrap" class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center text-3xl">
+                <i id="msgIcon" class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 id="msgTitle" class="text-xl font-extrabold text-slate-800 mb-2"></h3>
+            <p id="msgBody" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
+            <button id="msgConfirmBtn" class="w-full py-3 bg-medical-600 hover:bg-medical-700 text-white font-bold rounded-xl transition">
+                تفضل بالدخول
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: CANCER TYPES LIST ================= -->
+    <div id="cancerListModal" class="hidden fixed inset-0 z-50 flex items-center justify-
